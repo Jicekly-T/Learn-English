@@ -300,12 +300,16 @@ const alphabetData=[
   {l:'A',w:'Apple',e:'🍎'},{l:'B',w:'Bulbasaur',e:'🌱'},{l:'C',w:'Coin',e:'🪙'},{l:'D',w:'Dragonite',e:'🐉'},{l:'E',w:'Eevee',e:'🦊'},{l:'F',w:'Fire Flower',e:'🔥'},{l:'G',w:'Goomba',e:'🍄'},{l:'H',w:'Hat',e:'🧢'},{l:'I',w:'Ice',e:'🧊'},{l:'J',w:'Jigglypuff',e:'🎵'},{l:'K',w:'Koopa',e:'🐢'},{l:'L',w:'Luigi',e:'💚'},{l:'M',w:'Mushroom',e:'🍄'},{l:'N',w:'Ninetales',e:'🦊'},{l:'O',w:'Octopus',e:'🐙'},{l:'P',w:'Pikachu',e:'⚡'},{l:'Q',w:'Question Block',e:'❓'},{l:'R',w:'Raichu',e:'⚡'},{l:'S',w:'Star',e:'⭐'},{l:'T',w:'Toad',e:'🍄'},{l:'U',w:'Umbrella',e:'☂️'},{l:'V',w:'Venusaur',e:'🌸'},{l:'W',w:'Warp Pipe',e:'🟢'},{l:'X',w:'Xylophone',e:'🎵'},{l:'Y',w:'Yoshi',e:'🦖'},{l:'Z',w:'Zubat',e:'🦇'}
 ];
 
-// 音标 → 可朗读文本映射（Google TTS 能清晰朗读）
+// 音标 → TTS可朗读文本（尽量贴近真实音标发音）
 const phoneticSpeakMap={
   // 元音
-  'iː':'ee','ɪ':'ih','e':'eh','æ':'aa','ɑː':'ah','ɒ':'o','ɔː':'aw','ʊ':'oo short','uː':'oo','ʌ':'uh','ɜː':'er','ə':'uh',
-  // 辅音
-  'p':'p','b':'b','t':'t','d':'d','k':'k','ɡ':'g','f':'f','v':'v','θ':'th','ð':'th','s':'s','z':'z','ʃ':'sh','ʒ':'zh','tʃ':'ch','dʒ':'j','m':'m','n':'n','ŋ':'ng','l':'l','r':'r','j':'y','w':'w','h':'h'
+  'iː':'ee','ɪ':'ih','e':'eh','æ':'ah','ɑː':'ah','ɒ':'o','ɔː':'aw','ʊ':'uu','uː':'oo','ʌ':'uh','ɜː':'ur','ə':'uh',
+  // 辅音（加短促元音让TTS能朗读，避免读成字母名）
+  'p':'puh','b':'buh','t':'tuh','d':'duh','k':'kuh','ɡ':'guh',
+  'f':'fff','v':'vvv','θ':'th','ð':'the','s':'sss','z':'zzz',
+  'ʃ':'sh','ʒ':'zh','tʃ':'ch','dʒ':'juh',
+  'm':'mmm','n':'nnn','ŋ':'ng','l':'lll','r':'rrr',
+  'j':'yuh','w':'wuh','h':'huh'
 };
 
 const phoneticsData={
@@ -517,7 +521,8 @@ function renderAlphabet(){
   `).join('');
 }
 function playLetter(l,el){
-  speak(l); // 只读字母音
+  // 小写避免 TTS 读成 "capital A"，只读字母本身音
+  speak(l.toLowerCase());
   if(el){el.style.transform='scale(1.12) rotate(5deg)';setTimeout(()=>el.style.transform='',200);}
 }
 function toggleLetterLearned(l,w,el){
