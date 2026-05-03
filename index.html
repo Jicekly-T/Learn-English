@@ -316,16 +316,18 @@ const phoneticsData={
 };
 
 const vocabularyData={
-  animals:[{w:'Cat',e:'🐱',c:'猫'},{w:'Dog',e:'🐶',c:'狗'},{w:'Rabbit',e:'🐰',c:'兔子'},{w:'Elephant',e:'🐘',c:'大象'},{w:'Lion',e:'🦁',c:'狮子'},{w:'Monkey',e:'🐵',c:'猴子'},{w:'Tiger',e:'🐯',c:'老虎'},{w:'Bear',e:'🐻',c:'熊'},{w:'Penguin',e:'🐧',c:'企鹅'},{w:'Duck',e:'🦆',c:'鸭子'},{w:'Frog',e:'🐸',c:'青蛙'},{w:'Pig',e:'🐷',c:'猪'}],
-  nature:[{w:'Sun',e:'☀️',c:'太阳'},{w:'Moon',e:'🌙',c:'月亮'},{w:'Star',e:'⭐',c:'星星'},{w:'Tree',e:'🌳',c:'树'},{w:'Flower',e:'🌸',c:'花朵'},{w:'Cloud',e:'☁️',c:'云'},{w:'Rain',e:'🌧️',c:'雨'},{w:'Rainbow',e:'🌈',c:'彩虹'},{w:'Snow',e:'❄️',c:'雪'},{w:'Wind',e:'💨',c:'风'}],
-  food:[{w:'Apple',e:'🍎',c:'苹果'},{w:'Banana',e:'🍌',c:'香蕉'},{w:'Milk',e:'🥛',c:'牛奶'},{w:'Bread',e:'🍞',c:'面包'},{w:'Egg',e:'🥚',c:'鸡蛋'},{w:'Rice',e:'🍚',c:'米饭'},{w:'Cake',e:'🎂',c:'蛋糕'},{w:'Juice',e:'🧃',c:'果汁'},{w:'Pizza',e:'🍕',c:'披萨'},{w:'Cookie',e:'🍪',c:'饼干'},{w:'Ice Cream',e:'🍦',c:'冰淇淋'},{w:'Watermelon',e:'🍉',c:'西瓜'}],
-  colors:[{w:'Red',e:'🔴',c:'红色'},{w:'Blue',e:'🔵',c:'蓝色'},{w:'Green',e:'🟢',c:'绿色'},{w:'Yellow',e:'🟡',c:'黄色'},{w:'Orange',e:'🟠',c:'橙色'},{w:'Purple',e:'🟣',c:'紫色'},{w:'Pink',e:'🩷',c:'粉色'},{w:'Black',e:'⚫',c:'黑色'},{w:'White',e:'⚪',c:'白色'},{w:'Brown',e:'🟤',c:'棕色'}],
-  numbers:[{w:'One',e:'1️⃣',c:'一'},{w:'Two',e:'2️⃣',c:'二'},{w:'Three',e:'3️⃣',c:'三'},{w:'Four',e:'4️⃣',c:'四'},{w:'Five',e:'5️⃣',c:'五'},{w:'Six',e:'6️⃣',c:'六'},{w:'Seven',e:'7️⃣',c:'七'},{w:'Eight',e:'8️⃣',c:'八'},{w:'Nine',e:'9️⃣',c:'九'},{w:'Ten',e:'🔟',c:'十'}],
-  family:[{w:'Mom',e:'👩',c:'妈妈'},{w:'Dad',e:'👨',c:'爸爸'},{w:'Sister',e:'👧',c:'姐妹'},{w:'Brother',e:'👦',c:'兄弟'},{w:'Baby',e:'👶',c:'宝宝'},{w:'Grandma',e:'👵',c:'奶奶'},{w:'Grandpa',e:'👴',c:'爷爷'},{w:'Family',e:'👨‍👩‍👧‍👦',c:'家庭'},{w:'Friend',e:'🤝',c:'朋友'},{w:'Pet',e:'🐾',c:'宠物'}],
-  body:[{w:'Head',e:'🗣️',c:'头'},{w:'Eye',e:'👁️',c:'眼睛'},{w:'Ear',e:'👂',c:'耳朵'},{w:'Nose',e:'👃',c:'鼻子'},{w:'Mouth',e:'👄',c:'嘴巴'},{w:'Hand',e:'✋',c:'手'},{w:'Foot',e:'🦶',c:'脚'},{w:'Arm',e:'💪',c:'手臂'},{w:'Leg',e:'🦵',c:'腿'},{w:'Teeth',e:'🦷',c:'牙齿'}],
-  toys:[{w:'Ball',e:'⚽',c:'球'},{w:'Car',e:'🚗',c:'汽车'},{w:'Doll',e:'🧸',c:'布娃娃'},{w:'Block',e:'🧱',c:'积木'},{w:'Kite',e:'🪁',c:'风筝'},{w:'Robot',e:'🤖',c:'机器人'},{w:'Puzzle',e:'🧩',c:'拼图'},{w:'Drum',e:'🥁',c:'鼓'},{w:'Balloon',e:'🎈',c:'气球'},{w:'Bike',e:'🚲',c:'自行车'}],
-  emotions:[{w:'Happy',e:'😄',c:'开心'},{w:'Sad',e:'😢',c:'伤心'},{w:'Angry',e:'😠',c:'生气'},{w:'Sleepy',e:'🥱',c:'困倦'},{w:'Scared',e:'😱',c:'害怕'},{w:'Surprised',e:'😲',c:'惊讶'},{w:'Silly',e:'😜',c:'调皮'},{w:'Love',e:'🥰',c:'爱'}],
-  actions:[{w:'Run',e:'🏃',c:'跑'},{w:'Jump',e:'🦘',c:'跳'},{w:'Eat',e:'🍽️',c:'吃'},{w:'Drink',e:'🥤',c:'喝'},{w:'Sleep',e:'😴',c:'睡觉'},{w:'Play',e:'🎮',c:'玩'},{w:'Read',e:'📚',c:'阅读'},{w:'Write',e:'✍️',c:'写'},{w:'Sing',e:'🎤',c:'唱歌'},{w:'Swim',e:'🏊',c:'游泳'},{w:'Clap',e:'👏',c:'拍手'},{w:'Dance',e:'💃',c:'跳舞'}]
+  animals:[{w:'Cat',e:'🐱',c:'猫'},{w:'Dog',e:'🐶',c:'狗'},{w:'Rabbit',e:'🐰',c:'兔子'},{w:'Elephant',e:'🐘',c:'大象'},{w:'Lion',e:'🦁',c:'狮子'},{w:'Monkey',e:'🐵',c:'猴子'},{w:'Tiger',e:'🐯',c:'老虎'},{w:'Bear',e:'🐻',c:'熊'},{w:'Penguin',e:'🐧',c:'企鹅'},{w:'Duck',e:'🦆',c:'鸭子'},{w:'Frog',e:'🐸',c:'青蛙'},{w:'Pig',e:'🐷',c:'猪'},{w:'Horse',e:'🐴',c:'马'},{w:'Sheep',e:'🐑',c:'羊'},{w:'Cow',e:'🐮',c:'牛'}],
+  nature:[{w:'Sun',e:'☀️',c:'太阳'},{w:'Moon',e:'🌙',c:'月亮'},{w:'Star',e:'⭐',c:'星星'},{w:'Tree',e:'🌳',c:'树'},{w:'Flower',e:'🌸',c:'花朵'},{w:'Cloud',e:'☁️',c:'云'},{w:'Rain',e:'🌧️',c:'雨'},{w:'Rainbow',e:'🌈',c:'彩虹'},{w:'Snow',e:'❄️',c:'雪'},{w:'Wind',e:'💨',c:'风'},{w:'Mountain',e:'⛰️',c:'山'},{w:'River',e:'🏞️',c:'河流'},{w:'Ocean',e:'🌊',c:'海洋'},{w:'Fire',e:'🔥',c:'火'}],
+  food:[{w:'Apple',e:'🍎',c:'苹果'},{w:'Banana',e:'🍌',c:'香蕉'},{w:'Milk',e:'🥛',c:'牛奶'},{w:'Bread',e:'🍞',c:'面包'},{w:'Egg',e:'🥚',c:'鸡蛋'},{w:'Rice',e:'🍚',c:'米饭'},{w:'Cake',e:'🎂',c:'蛋糕'},{w:'Juice',e:'🧃',c:'果汁'},{w:'Pizza',e:'🍕',c:'披萨'},{w:'Cookie',e:'🍪',c:'饼干'},{w:'Ice Cream',e:'🍦',c:'冰淇淋'},{w:'Watermelon',e:'🍉',c:'西瓜'},{w:'Candy',e:'🍬',c:'糖果'},{w:'Noodle',e:'🍜',c:'面条'},{w:'Cheese',e:'🧀',c:'奶酪'}],
+  colors:[{w:'Red',e:'🔴',c:'红色'},{w:'Blue',e:'🔵',c:'蓝色'},{w:'Green',e:'🟢',c:'绿色'},{w:'Yellow',e:'🟡',c:'黄色'},{w:'Orange',e:'🟠',c:'橙色'},{w:'Purple',e:'🟣',c:'紫色'},{w:'Pink',e:'🩷',c:'粉色'},{w:'Black',e:'⚫',c:'黑色'},{w:'White',e:'⚪',c:'白色'},{w:'Brown',e:'🟤',c:'棕色'},{w:'Gray',e:'🩶',c:'灰色'},{w:'Gold',e:'🥇',c:'金色'},{w:'Silver',e:'🥈',c:'银色'}],
+  numbers:[{w:'One',e:'1️⃣',c:'一'},{w:'Two',e:'2️⃣',c:'二'},{w:'Three',e:'3️⃣',c:'三'},{w:'Four',e:'4️⃣',c:'四'},{w:'Five',e:'5️⃣',c:'五'},{w:'Six',e:'6️⃣',c:'六'},{w:'Seven',e:'7️⃣',c:'七'},{w:'Eight',e:'8️⃣',c:'八'},{w:'Nine',e:'9️⃣',c:'九'},{w:'Ten',e:'🔟',c:'十'},{w:'Zero',e:'0️⃣',c:'零'},{w:'Hundred',e:'💯',c:'百'}],
+  family:[{w:'Mom',e:'👩',c:'妈妈'},{w:'Dad',e:'👨',c:'爸爸'},{w:'Sister',e:'👧',c:'姐妹'},{w:'Brother',e:'👦',c:'兄弟'},{w:'Baby',e:'👶',c:'宝宝'},{w:'Grandma',e:'👵',c:'奶奶'},{w:'Grandpa',e:'👴',c:'爷爷'},{w:'Family',e:'👨‍👩‍👧‍👦',c:'家庭'},{w:'Friend',e:'🤝',c:'朋友'},{w:'Pet',e:'🐾',c:'宠物'},{w:'Aunt',e:'👩‍🦰',c:'阿姨'},{w:'Uncle',e:'👨‍🦱',c:'叔叔'}],
+  body:[{w:'Head',e:'🗣️',c:'头'},{w:'Eye',e:'👁️',c:'眼睛'},{w:'Ear',e:'👂',c:'耳朵'},{w:'Nose',e:'👃',c:'鼻子'},{w:'Mouth',e:'👄',c:'嘴巴'},{w:'Hand',e:'✋',c:'手'},{w:'Foot',e:'🦶',c:'脚'},{w:'Arm',e:'💪',c:'手臂'},{w:'Leg',e:'🦵',c:'腿'},{w:'Teeth',e:'🦷',c:'牙齿'},{w:'Hair',e:'💇',c:'头发'},{w:'Face',e:'😊',c:'脸'},{w:'Finger',e:'👆',c:'手指'}],
+  toys:[{w:'Ball',e:'⚽',c:'球'},{w:'Car',e:'🚗',c:'汽车'},{w:'Doll',e:'🧸',c:'布娃娃'},{w:'Block',e:'🧱',c:'积木'},{w:'Kite',e:'🪁',c:'风筝'},{w:'Robot',e:'🤖',c:'机器人'},{w:'Puzzle',e:'🧩',c:'拼图'},{w:'Drum',e:'🥁',c:'鼓'},{w:'Balloon',e:'🎈',c:'气球'},{w:'Bike',e:'🚲',c:'自行车'},{w:'Train',e:'🚂',c:'火车'},{w:'Yo-yo',e:'🪀',c:'溜溜球'},{w:'Slide',e:'🛝',c:'滑梯'}],
+  emotions:[{w:'Happy',e:'😄',c:'开心'},{w:'Sad',e:'😢',c:'伤心'},{w:'Angry',e:'😠',c:'生气'},{w:'Sleepy',e:'🥱',c:'困倦'},{w:'Scared',e:'😱',c:'害怕'},{w:'Surprised',e:'😲',c:'惊讶'},{w:'Silly',e:'😜',c:'调皮'},{w:'Love',e:'🥰',c:'爱'},{w:'Brave',e:'💪',c:'勇敢'},{w:'Shy',e:'😳',c:'害羞'},{w:'Proud',e:'😎',c:'骄傲'},{w:'Excited',e:'🤩',c:'兴奋'}],
+  actions:[{w:'Run',e:'🏃',c:'跑'},{w:'Jump',e:'🦘',c:'跳'},{w:'Eat',e:'🍽️',c:'吃'},{w:'Drink',e:'🥤',c:'喝'},{w:'Sleep',e:'😴',c:'睡觉'},{w:'Play',e:'🎮',c:'玩'},{w:'Read',e:'📚',c:'阅读'},{w:'Write',e:'✍️',c:'写'},{w:'Sing',e:'🎤',c:'唱歌'},{w:'Swim',e:'🏊',c:'游泳'},{w:'Clap',e:'👏',c:'拍手'},{w:'Dance',e:'💃',c:'跳舞'},{w:'Fly',e:'✈️',c:'飞'},{w:'Cook',e:'🍳',c:'做饭'},{w:'Draw',e:'🎨',c:'画画'}],
+  clothes:[{w:'Shirt',e:'👕',c:'衬衫'},{w:'Pants',e:'👖',c:'裤子'},{w:'Dress',e:'👗',c:'裙子'},{w:'Shoes',e:'👟',c:'鞋子'},{w:'Hat',e:'🧢',c:'帽子'},{w:'Socks',e:'🧦',c:'袜子'},{w:'Coat',e:'🧥',c:'外套'},{w:'Gloves',e:'🧤',c:'手套'},{w:'Scarf',e:'🧣',c:'围巾'},{w:'Boots',e:'👢',c:'靴子'}],
+  places:[{w:'Home',e:'🏠',c:'家'},{w:'School',e:'🏫',c:'学校'},{w:'Park',e:'🏞️',c:'公园'},{w:'Zoo',e:'🦁',c:'动物园'},{w:'Beach',e:'🏖️',c:'海滩'},{w:'Shop',e:'🏪',c:'商店'},{w:'Farm',e:'🌾',c:'农场'},{w:'Library',e:'📚',c:'图书馆'},{w:'Garden',e:'🏡',c:'花园'},{w:'Kitchen',e:'🍳',c:'厨房'}]
 };
 
 // 商店商品
@@ -578,7 +580,7 @@ function autoPlayPhonics(){
 
 // ===== 词汇 =====
 function renderVocabCategories(){
-  const names={animals:'🐾 动物',nature:'🌱 自然',food:'🍔 食物',colors:'🎨 颜色',numbers:'🔢 数字',family:'👨‍👩‍👧 家庭',body:'🦴 身体',toys:'🧸 玩具',emotions:'😄 情绪',actions:'🏃 动作'};
+  const names={animals:'🐾 动物',nature:'🌱 自然',food:'🍔 食物',colors:'🎨 颜色',numbers:'🔢 数字',family:'👨‍👩‍👧 家庭',body:'🦴 身体',toys:'🧸 玩具',emotions:'😄 情绪',actions:'🏃 动作',clothes:'👗 衣物',places:'📍 地点'};
   document.getElementById('vocab-categories').innerHTML=Object.keys(vocabularyData).map(k=>`
     <button class="vocab-cat-btn${currentVocabCat===k?' active':''}" onclick="switchVocabCat('${k}')">${names[k]}</button>
   `).join('');
