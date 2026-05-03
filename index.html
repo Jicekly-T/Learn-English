@@ -381,23 +381,17 @@ function primeSpeech(){
 function speak(text){
   if(!('speechSynthesis' in window)) return;
   try{speechSynthesis.resume();}catch(e){}
-  // Android Chrome: cancel() 会吞掉后续 speak()，直接覆盖即可
-  if(speechSynthesis.speaking){
-    speechSynthesis.cancel();
-    // cancel 后需等待一小段再播
-    setTimeout(()=>{
-      const u=new SpeechSynthesisUtterance(text);
-      u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
-      const v=pickVoice(); if(v) u.voice=v;
-      speechSynthesis.speak(u);
-    },30);
-    return;
-  }
-  // 没有在播放时直接播（Android 保持同步调用不出 setTimeout）
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
-  const v=pickVoice(); if(v) u.voice=v;
-  speechSynthesis.speak(u);
+  // 先取消当前播放
+  speechSynthesis.cancel();
+  // Android: cancel 后立即 speak 可能失败，50ms 延迟确保硬件状态切换
+  setTimeout(()=>{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=0.8;u.pitch=1.0;u.volume=1;
+    const v=pickVoice(); if(v) u.voice=v;
+    u.onstart=()=>{/* 语音已开始 */};
+    u.onerror=(e)=>{console.error('Speech error:',e);};
+    speechSynthesis.speak(u);
+  },50);
 }
 
 // ===== 音标发音：用示例单词示范 =====
@@ -790,10 +784,16 @@ function initThreeJS(){
 // ===== 初始化 =====
 window.onload=()=>{
   loadProgress();updateStats();renderAlphabet();renderPhonics();renderVocabCategories();renderVocabGrid();renderWordOfDay();renderGame();setupTrace();initThreeJS();
-  // Android 需要在用户手势下解锁语音合成，首次交互时再激活
+  // Android: 首次用户交互时激活语音引擎上下文
   if('speechSynthesis' in window){
-    const unlock=()=>primeSpeech();
-    ['pointerdown','touchend','click'].forEach(evt=>window.addEventListener(evt,unlock,{once:true,passive:true}));
+    const unlockSpeech=()=>{
+      try{speechSynthesis.resume();}catch(e){}
+      const msg=new SpeechSynthesisUtterance('');
+      msg.volume=0;
+      speechSynthesis.speak(msg);
+      ['pointerdown','touchend','click'].forEach(evt=>window.removeEventListener(evt,unlockSpeech));
+    };
+    ['pointerdown','touchend','click'].forEach(evt=>window.addEventListener(evt,unlockSpeech,{passive:true}));
   }
 };
 </script>
