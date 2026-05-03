@@ -373,13 +373,23 @@ function pickVoice(){
 }
 function speak(text){
   if(!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
+  // Android Chrome: cancel() 会吞掉后续 speak()，直接覆盖即可
+  if(speechSynthesis.speaking){
+    speechSynthesis.cancel();
+    // cancel 后需等待一小段再播
+    setTimeout(()=>{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
+      const v=pickVoice(); if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    },30);
+    return;
+  }
+  // 没有在播放时直接播（Android 保持同步调用不出 setTimeout）
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
   const v=pickVoice(); if(v) u.voice=v;
   speechSynthesis.speak(u);
-  // 兜底：cancel 可能吞掉 speak，延迟用新 utterance 再试
-  u.onerror=()=>{setTimeout(()=>{const u2=new SpeechSynthesisUtterance(text);u2.lang='en-US';u2.rate=0.85;u2.pitch=1.0;u2.volume=1;const v2=pickVoice();if(v2)u2.voice=v2;speechSynthesis.speak(u2);},100);};
 }
 
 // ===== 音标发音：用示例单词示范 =====
@@ -772,6 +782,12 @@ function initThreeJS(){
 // ===== 初始化 =====
 window.onload=()=>{
   loadProgress();updateStats();renderAlphabet();renderPhonics();renderVocabCategories();renderVocabGrid();renderWordOfDay();renderGame();setupTrace();initThreeJS();
+  // 预热语音引擎（Android 首次 speak 可能无声，播一个短音激活后立即取消）
+  if('speechSynthesis' in window){
+    const w=new SpeechSynthesisUtterance('');w.volume=0;w.rate=2;
+    w.onend=()=>{speechSynthesis.cancel();};
+    speechSynthesis.speak(w);
+  }
 };
 </script>
 </body>
