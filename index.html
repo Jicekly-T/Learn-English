@@ -241,7 +241,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font-body);background:#8
     <!-- 音标 -->
     <section class="section" id="section-phonetics">
       <h2 class="section-title">🔊 音标力量</h2>
-      <p class="section-desc">点击卡片听音标发音，按钮听单词示例。</p>
+      <p class="section-desc">点击卡片/按钮听示例单词发音，通过单词学习音标。</p>
       <div class="phonics-tabs">
         <button class="phonics-tab active" data-ph="vowels" onclick="switchPhonics('vowels')">元音 Vowels</button>
         <button class="phonics-tab" data-ph="consonants" onclick="switchPhonics('consonants')">辅音 Consonants</button>
@@ -300,16 +300,10 @@ const alphabetData=[
   {l:'A',w:'Apple',e:'🍎'},{l:'B',w:'Bulbasaur',e:'🌱'},{l:'C',w:'Coin',e:'🪙'},{l:'D',w:'Dragonite',e:'🐉'},{l:'E',w:'Eevee',e:'🦊'},{l:'F',w:'Fire Flower',e:'🔥'},{l:'G',w:'Goomba',e:'🍄'},{l:'H',w:'Hat',e:'🧢'},{l:'I',w:'Ice',e:'🧊'},{l:'J',w:'Jigglypuff',e:'🎵'},{l:'K',w:'Koopa',e:'🐢'},{l:'L',w:'Luigi',e:'💚'},{l:'M',w:'Mushroom',e:'🍄'},{l:'N',w:'Ninetales',e:'🦊'},{l:'O',w:'Octopus',e:'🐙'},{l:'P',w:'Pikachu',e:'⚡'},{l:'Q',w:'Question Block',e:'❓'},{l:'R',w:'Raichu',e:'⚡'},{l:'S',w:'Star',e:'⭐'},{l:'T',w:'Toad',e:'🍄'},{l:'U',w:'Umbrella',e:'☂️'},{l:'V',w:'Venusaur',e:'🌸'},{l:'W',w:'Warp Pipe',e:'🟢'},{l:'X',w:'Xylophone',e:'🎵'},{l:'Y',w:'Yoshi',e:'🦖'},{l:'Z',w:'Zubat',e:'🦇'}
 ];
 
-// 音标 → TTS可朗读文本（尽量贴近真实音标发音）
-const phoneticSpeakMap={
-  // 元音
-  'iː':'ee','ɪ':'ih','e':'eh','æ':'ah','ɑː':'ah','ɒ':'o','ɔː':'aw','ʊ':'uu','uː':'oo','ʌ':'uh','ɜː':'ur','ə':'uh',
-  // 辅音（加短促元音让TTS能朗读，避免读成字母名）
-  'p':'puh','b':'buh','t':'tuh','d':'duh','k':'kuh','ɡ':'guh',
-  'f':'fff','v':'vvv','θ':'th','ð':'the','s':'sss','z':'zzz',
-  'ʃ':'sh','ʒ':'zh','tʃ':'ch','dʒ':'juh',
-  'm':'mmm','n':'nnn','ŋ':'ng','l':'lll','r':'rrr',
-  'j':'yuh','w':'wuh','h':'huh'
+// 音标 → 示例单词发音（TTS 无法精确朗读孤立音标，用包含该音的单词示范最准确）
+const phoneticWordMap={
+  'iː':'tree','ɪ':'fish','e':'bed','æ':'cat','ɑː':'car','ɒ':'dog','ɔː':'ball','ʊ':'book','uː':'moon','ʌ':'cup','ɜː':'bird','ə':'banana',
+  'p':'pen','b':'ball','t':'table','d':'dog','k':'cat','ɡ':'goat','f':'fish','v':'van','θ':'think','ð':'this','s':'sun','z':'zebra','ʃ':'ship','ʒ':'treasure','tʃ':'chicken','dʒ':'jump','m':'moon','n':'nose','ŋ':'king','l':'lion','r':'rabbit','j':'yellow','w':'water','h':'hat'
 };
 
 const phoneticsData={
@@ -389,10 +383,10 @@ function speak(text){
   },50);
 }
 
-// ===== 音标专用发音 =====
+// ===== 音标发音：用示例单词示范 =====
 function speakPhonetic(symbol){
-  const txt=phoneticSpeakMap[symbol]||symbol;
-  speak(txt);
+  const word=phoneticWordMap[symbol];
+  if(word){speak(word);}else{speak(symbol);}
 }
 
 // ===== 进度 =====
@@ -573,7 +567,7 @@ function renderPhonics(){
   document.getElementById('phonics-grid').innerHTML=phoneticsData[currentPhonics].map(p=>`
     <div class="phonics-card" onclick="speakPhonetic('${p.s}')">
       <div class="sym">${p.s}</div><div class="ico">${p.i}</div><div class="exm">${p.x}</div>
-      <button class="bouncy-btn btn-pokemon" style="padding:6px 14px;margin-top:8px;font-size:0.75rem;" onclick="event.stopPropagation();speak('${p.x.replace(/'/g,"\\'")}')">🔊 单词示例</button>
+      <div style="font-size:0.7rem;color:#aaa;margin-top:6px;">🔊 点击听发音</div>
     </div>
   `).join('');
 }
