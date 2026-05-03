@@ -495,14 +495,43 @@ let quizCurrent=null, quizAnswered=false;
 let spellWord=null, spellAnswer=[], spellAvailable=[];
 
 // ===== 语音 =====
+// 预加载语音列表
+let _voicesLoaded = false;
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => { _voicesLoaded = true; };
+}
+
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
+  // 取消当前播放，等待一小段时间避免 Chrome 取消过早导致新语音也被取消
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = 0.9; u.pitch = 1.4;
-  speechSynthesis.speak(u);
+  const voices = speechSynthesis.getVoices();
+
+  // 延迟一下确保 cancel 完成再播新语音
+  const doSpeak = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;   // 稍慢，适合儿童跟读
+    u.pitch = 1.0;   // 自然音调，不尖锐不变形
+    u.volume = 1;
+
+    // 优先选择高质量美式英语女声（清晰柔和，适合儿童）
+    const preferred = voices.find(v => v.lang === 'en-US' && v.name.includes('Samantha'))
+      || voices.find(v => v.lang === 'en-US' && v.name.includes('Karen'))
+      || voices.find(v => v.lang === 'en-US' && v.name.includes('Female'))
+      || voices.find(v => v.lang === 'en-US' && v.name.includes('Google') && v.name.includes('female'))
+      || voices.find(v => v.lang === 'en-US' && !v.name.includes('Male'))
+      || voices.find(v => v.lang === 'en-US')
+      || voices.find(v => v.lang.startsWith('en-'));
+    if (preferred) u.voice = preferred;
+
+    speechSynthesis.speak(u);
+  };
+
+  // 等 cancel 生效后再播，避免 Chrome 下新语音被吞掉
+  setTimeout(doSpeak, 60);
 }
-if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
 
 // ===== 进度 =====
 function loadProgress() {
