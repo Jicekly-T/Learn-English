@@ -354,27 +354,36 @@ let matchCards=[],matchFlipped=[],matchLocked=false,matchPairs=0;
 let quizCurrent=null,quizAnswered=false;
 let spellWord=null,spellAnswer=[],spellAvailable=[];
 
-// ===== 语音：Google TTS 为主，Web Speech 为备 =====
-function speak(text){
-  // 主方案：Google Translate TTS（音质自然清晰）
-  const audio=new Audio();
-  audio.src=`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(text)}`;
-  audio.onerror=()=>{speakFallback(text);};
-  audio.play().catch(()=>{speakFallback(text);});
+// ===== 语音：Web Speech API =====
+let _voiceReady=false;
+if('speechSynthesis' in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>{_voiceReady=true;speechSynthesis.getVoices();};
 }
-function speakFallback(text){
+function pickVoice(){
+  const voices=speechSynthesis.getVoices();
+  // macOS: Samantha 是公认最自然的美式英语女声
+  return voices.find(v=>v.lang==='en-US'&&v.name.includes('Samantha'))
+    || voices.find(v=>v.lang==='en-US'&&v.name.includes('Karen'))
+    || voices.find(v=>v.lang==='en-US'&&v.name.includes('Google')&&v.name.includes('Female'))
+    || voices.find(v=>v.lang==='en-US'&&v.name==='Microsoft Zira')
+    || voices.find(v=>v.lang==='en-US'&&!v.name.includes('Male'))
+    || voices.find(v=>v.lang==='en-US')
+    || voices.find(v=>v.lang.startsWith('en-'))
+    || voices[0];
+}
+function speak(text){
   if(!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const voices=speechSynthesis.getVoices();
+  const voice=pickVoice();
+  // cancel 后短暂等待再播，避免 Chrome 吞语音
   setTimeout(()=>{
     const u=new SpeechSynthesisUtterance(text);
     u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
-    const pref=voices.find(v=>v.lang==='en-US'&&v.name.includes('Samantha'))||voices.find(v=>v.lang==='en-US'&&v.name.includes('Karen'))||voices.find(v=>v.lang==='en-US'&&v.name.includes('Female'))||voices.find(v=>v.lang==='en-US'&&!v.name.includes('Male'))||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en-'));
-    if(pref) u.voice=pref;
+    if(voice) u.voice=voice;
     speechSynthesis.speak(u);
-  },60);
+  },50);
 }
-if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
 
 // ===== 音标专用发音 =====
 function speakPhonetic(symbol){
