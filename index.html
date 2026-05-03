@@ -183,6 +183,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font-body);background:#8
 .reset-bar{text-align:center;margin-top:10px;}
 .reset-btn{font-size:0.65rem;padding:6px 14px;border-radius:12px;border:2px solid #ddd;background:#fff;color:#999;cursor:pointer;font-family:var(--font-body);transition:all 0.2s;}
 .reset-btn:hover{border-color:var(--mario-red);color:var(--mario-red);}
+.version-tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;background:rgba(59,76,202,0.1);color:var(--pokemon-blue);font-size:0.68rem;font-weight:800;letter-spacing:0.04em;border:1px solid rgba(59,76,202,0.18);}
 
 @media(max-width:400px){.alphabet-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr));}.vocab-grid{grid-template-columns:repeat(auto-fill,minmax(85px,1fr));}.phonics-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}.shop-grid{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:768px){.alphabet-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}.vocab-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}}
@@ -221,7 +222,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font-body);background:#8
         </div>
         <button class="bouncy-btn btn-pokemon" style="font-size:0.9rem;padding:10px 20px;margin-bottom:8px;" onclick="openShop()">🛒 宝可梦商店</button>
         <button class="bouncy-btn btn-mario" style="font-size:1.2rem;padding:14px 36px;animation:float 2.2s ease-in-out infinite;" onclick="navigateTo('alphabet')">🚀 开始学习！</button>
-        <div style="color:#bbb;font-size:0.7rem;margin-top:12px;">v2.1.0</div>
+        <div class="version-tag">v2.1.1</div>
       </div>
     </section>
 
@@ -354,6 +355,7 @@ let ownedAvatars=new Set(['pikachu']),currentAvatar='pikachu';
 let matchCards=[],matchFlipped=[],matchLocked=false,matchPairs=0;
 let quizCurrent=null,quizAnswered=false;
 let spellWord=null,spellAnswer=[],spellAvailable=[];
+const APP_VERSION='v2.1.1';
 
 // ===== 语音：Web Speech API（兼容 iOS + Android）=====
 let _voices=[];
@@ -362,18 +364,23 @@ if('speechSynthesis' in window){
   speechSynthesis.onvoiceschanged=()=>{_voices=speechSynthesis.getVoices();};
 }
 function pickVoice(){
-  return _voices.find(v=>v.lang==='en-US'&&v.name.includes('Samantha'))
-    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Karen'))
-    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Google')&&v.name.includes('Female'))
-    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Google'))
-    || _voices.find(v=>v.lang==='en-US'&&v.name==='Microsoft Zira')
-    || _voices.find(v=>v.lang==='en-US'&&!v.name.includes('Male'))
-    || _voices.find(v=>v.lang==='en-US')
-    || _voices.find(v=>v.lang.startsWith('en-'))
+  return _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name&&v.name.toLowerCase().includes('samantha'))
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name&&v.name.toLowerCase().includes('karen'))
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name&&v.name.toLowerCase().includes('google')&&v.name.toLowerCase().includes('female'))
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name&&v.name.toLowerCase().includes('google'))
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&v.name==='Microsoft Zira')
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en')&&!(v.name||'').toLowerCase().includes('male'))
+    || _voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en'))
     || _voices[0];
+}
+function primeSpeech(){
+  if(!('speechSynthesis' in window)) return;
+  try{speechSynthesis.resume();}catch(e){}
+  _voices=speechSynthesis.getVoices();
 }
 function speak(text){
   if(!('speechSynthesis' in window)) return;
+  try{speechSynthesis.resume();}catch(e){}
   // Android Chrome: cancel() 会吞掉后续 speak()，直接覆盖即可
   if(speechSynthesis.speaking){
     speechSynthesis.cancel();
@@ -783,11 +790,10 @@ function initThreeJS(){
 // ===== 初始化 =====
 window.onload=()=>{
   loadProgress();updateStats();renderAlphabet();renderPhonics();renderVocabCategories();renderVocabGrid();renderWordOfDay();renderGame();setupTrace();initThreeJS();
-  // 预热语音引擎（Android 首次 speak 可能无声，播一个短音激活后立即取消）
+  // Android 需要在用户手势下解锁语音合成，首次交互时再激活
   if('speechSynthesis' in window){
-    const w=new SpeechSynthesisUtterance('');w.volume=0;w.rate=2;
-    w.onend=()=>{speechSynthesis.cancel();};
-    speechSynthesis.speak(w);
+    const unlock=()=>primeSpeech();
+    ['pointerdown','touchend','click'].forEach(evt=>window.addEventListener(evt,unlock,{once:true,passive:true}));
   }
 };
 </script>
