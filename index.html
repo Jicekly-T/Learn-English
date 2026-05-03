@@ -354,35 +354,32 @@ let matchCards=[],matchFlipped=[],matchLocked=false,matchPairs=0;
 let quizCurrent=null,quizAnswered=false;
 let spellWord=null,spellAnswer=[],spellAvailable=[];
 
-// ===== 语音：Web Speech API =====
-let _voiceReady=false;
+// ===== 语音：Web Speech API（兼容 iOS + Android）=====
+let _voices=[];
 if('speechSynthesis' in window){
-  speechSynthesis.getVoices();
-  speechSynthesis.onvoiceschanged=()=>{_voiceReady=true;speechSynthesis.getVoices();};
+  _voices=speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=()=>{_voices=speechSynthesis.getVoices();};
 }
 function pickVoice(){
-  const voices=speechSynthesis.getVoices();
-  // macOS: Samantha 是公认最自然的美式英语女声
-  return voices.find(v=>v.lang==='en-US'&&v.name.includes('Samantha'))
-    || voices.find(v=>v.lang==='en-US'&&v.name.includes('Karen'))
-    || voices.find(v=>v.lang==='en-US'&&v.name.includes('Google')&&v.name.includes('Female'))
-    || voices.find(v=>v.lang==='en-US'&&v.name==='Microsoft Zira')
-    || voices.find(v=>v.lang==='en-US'&&!v.name.includes('Male'))
-    || voices.find(v=>v.lang==='en-US')
-    || voices.find(v=>v.lang.startsWith('en-'))
-    || voices[0];
+  return _voices.find(v=>v.lang==='en-US'&&v.name.includes('Samantha'))
+    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Karen'))
+    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Google')&&v.name.includes('Female'))
+    || _voices.find(v=>v.lang==='en-US'&&v.name.includes('Google'))
+    || _voices.find(v=>v.lang==='en-US'&&v.name==='Microsoft Zira')
+    || _voices.find(v=>v.lang==='en-US'&&!v.name.includes('Male'))
+    || _voices.find(v=>v.lang==='en-US')
+    || _voices.find(v=>v.lang.startsWith('en-'))
+    || _voices[0];
 }
 function speak(text){
   if(!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const voice=pickVoice();
-  // cancel 后短暂等待再播，避免 Chrome 吞语音
-  setTimeout(()=>{
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
-    if(voice) u.voice=voice;
-    speechSynthesis.speak(u);
-  },50);
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=0.85;u.pitch=1.0;u.volume=1;
+  const v=pickVoice(); if(v) u.voice=v;
+  speechSynthesis.speak(u);
+  // 兜底：cancel 可能吞掉 speak，延迟用新 utterance 再试
+  u.onerror=()=>{setTimeout(()=>{const u2=new SpeechSynthesisUtterance(text);u2.lang='en-US';u2.rate=0.85;u2.pitch=1.0;u2.volume=1;const v2=pickVoice();if(v2)u2.voice=v2;speechSynthesis.speak(u2);},100);};
 }
 
 // ===== 音标发音：用示例单词示范 =====
