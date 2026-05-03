@@ -24,7 +24,7 @@ open index.html          # macOS 打开
 - **Web Speech API**：`SpeechSynthesis`，语速 0.9，音调 1.4
 - **LocalStorage**：key 为 `englishQuest`，存储 `{coins, stars, learnedLetters[], learnedWords[]}`
 
-## 代码结构 (816行)
+## 代码结构 (947行)
 
 | 区域 | 行范围 | 内容 |
 |------|--------|------|
@@ -41,7 +41,8 @@ open index.html          # macOS 打开
 | JS 导航/字母 | ~472-520 | `navigateTo()`, `renderAlphabet()`, 描写 canvas |
 | JS 音标/词汇 | ~520-560 | `renderPhonics()`, `renderVocabGrid()`, `renderWordOfDay()` |
 | JS 游戏 | ~560-680 | 翻牌配对、选择题、拼单词三大游戏逻辑 |
-| JS Three.js | ~680-720 | `initThreeJS()` 粒子背景初始化 |
+| CSS 背景星点 | ~245-265 | 8颗闪烁 CSS 星点 `.bg-star` |
+| JS Three.js | ~810-890 | 三层粒子+光环 `initThreeJS()` |
 
 ## 关键设计约定
 
@@ -49,5 +50,8 @@ open index.html          # macOS 打开
 - **配色**：CSS 变量 `--pokemon-blue`(标题/导航)、`--mario-red`(按钮)、`--pokemon-yellow`(高亮)
 - **动画**：`.section` 切换用 `slideUp`、按钮按下 `translateY` 下沉、卡片 Q 弹旋转
 - **新加功能**：优先在现有 section 内扩展，不要新增 section 除非必要
-- **词汇数据格式**：`{ w: '英语单词', e: '表情', c: '中文' }`，音标字段可选
+- **词汇数据格式**：`{ w:'英语单词', e:'表情', c:'中文' }`，音标字段可选
 - **Class `.learned`**：加在已学的字母卡片/词汇卡片上，自动变绿
+- **已学会逻辑**：卡片点击=播放发音，独立的"已学会"按钮=标记学习完成（v2.0.0+）
+- **游戏出题**：选择题随机中→英/英→中，拼单词只显示中文+表情（v2.0.0+）
+- **语音**：`speak()` 只传入纯英文；字母/音标卡片发音简洁化，不念解释性短语（v2.0.0+）
